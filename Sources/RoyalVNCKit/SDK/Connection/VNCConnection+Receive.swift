@@ -80,6 +80,10 @@ private extension VNCConnection {
 		// Write out the framebuffer for testing purposes
 		try framebuffer.writeSurface()
 		*/
+
+		if !state.incrementalUpdatesEnabled {
+			try await sendFramebufferUpdateRequest()
+		}
 	}
 
 	func handleSetColourMapEntriesMessage() async throws {
