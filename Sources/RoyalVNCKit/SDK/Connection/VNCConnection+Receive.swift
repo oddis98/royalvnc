@@ -67,8 +67,6 @@ private extension VNCConnection {
 
 		logger.logDebug("Receiving Framebuffer Update")
 
-		try await sendFramebufferUpdateRequest()
-
 		let framebufferUpdate = try await VNCProtocol.FramebufferUpdate.receive(connection: connection,
 																				framebuffer: framebuffer,
 																				encodings: encodings,
@@ -81,9 +79,7 @@ private extension VNCConnection {
 		try framebuffer.writeSurface()
 		*/
 
-		if !state.incrementalUpdatesEnabled {
-			try await sendFramebufferUpdateRequest()
-		}
+		try await sendFramebufferUpdateRequest()
 	}
 
 	func handleSetColourMapEntriesMessage() async throws {
