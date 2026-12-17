@@ -22,6 +22,7 @@ extension VNCConnection {
 		var desktopName: String?
 
 		var incrementalUpdatesEnabled = false
+		var isFramebufferUpdatePaused = false
 
 		var areContinuousUpdatesSupported = false
 		var areContinuousUpdatesEnabled = false

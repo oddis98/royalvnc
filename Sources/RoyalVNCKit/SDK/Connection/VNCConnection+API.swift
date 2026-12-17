@@ -25,6 +25,28 @@ public extension VNCConnection {
 #if canImport(ObjectiveC)
     @objc
 #endif
+	func pauseFramebufferUpdates() {
+		state.isFramebufferUpdatePaused = true
+	}
+
+#if canImport(ObjectiveC)
+    @objc
+#endif
+	func resumeFramebufferUpdates() {
+		guard state.isFramebufferUpdatePaused else { return }
+
+		state.isFramebufferUpdatePaused = false
+
+		Task(priority: taskPriority) {
+			try? await sendFramebufferUpdateRequest()
+		}
+	}
+}
+
+public extension VNCConnection {
+#if canImport(ObjectiveC)
+    @objc
+#endif
 	func updateColorDepth(_ colorDepth: Settings.ColorDepth) {
 		guard let framebuffer = framebuffer else { return }
 

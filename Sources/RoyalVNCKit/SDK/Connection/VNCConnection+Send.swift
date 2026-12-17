@@ -23,7 +23,8 @@ extension VNCConnection {
 
 	func sendFramebufferUpdateRequest() async throws {
 		guard let framebuffer,
-              !state.areContinuousUpdatesEnabled else {
+              !state.areContinuousUpdatesEnabled,
+              !state.isFramebufferUpdatePaused else {
             return
         }
         
