@@ -166,3 +166,9 @@ public extension VNCConnection {
 		keyUp(.init(key))
 	}
 }
+
+public extension VNCConnection {
+	func sendMessage(_ data: Data) {
+		enqueueClientToServerMessage(VNCProtocol.RawMessage(data: data))
+	}
+}
